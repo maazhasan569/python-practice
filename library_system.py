@@ -117,7 +117,7 @@ while(exit) :
             if book[key]["available"] : 
                 count += 1
                 isavailable = True
-                print(f"id : {book[key]},title = {book[key]["title"]},author : {book[key]["title"]}")
+                print(f"id : {book[key]}\ntitle = {book[key]["title"]}\nauthor : {book[key]["title"]}")
 
 
         if not isavailable :
@@ -126,4 +126,5 @@ while(exit) :
 
     elif option == "5":
 
-        print(f"")
+        total_books = len(list(book))
+        print(f"Total books{len(list(book))}\nAvailable books:{available_books}\nBorrowed:{total_books-available_books}" )
