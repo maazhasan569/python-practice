@@ -1,0 +1,75 @@
+import json
+books = {
+    101: {
+        "title": "Python Basics",
+        "author": "John Smith",
+        "available": True
+    },
+    102: {
+        "title": "Learning JavaScript",
+        "author": "David Miller",
+        "available": True
+    },
+    103: {
+        "title": "The Art of Programming",
+        "author": "Robert Wilson",
+        "available": True
+    },
+    104: {
+        "title": "Clean Code",
+        "author": "Robert Martin",
+        "available": True
+    },
+    105: {
+        "title": "Deep Learning",
+        "author": "Ian Goodfellow",
+        "available": True
+    },
+    106: {
+        "title": "Automate the Boring Stuff",
+        "author": "Al Sweigart",
+        "available": True
+    }
+}
+
+# 1. Add Book
+# 2. Borrow Book
+# 3. Return Book
+# 4. View Available Books
+# 5. Library Statistics
+# 6. Exit
+
+def generateId():
+    currentIds = len(list(book.items())) + 100
+    return currentIds + 1
+
+exit = True
+user_arr = []
+while(exit) :
+    option = input("Enter option btw 1-6")
+
+    if 0< int(option) <7:
+        print("enter a valid option btw 1-6")
+        continue
+
+    if option == "1" :
+        user_booktitle = input("Enter a book name")
+        for book in books:
+            if user_booktitle.lower() == books["title"].lower():
+                print("book cant be added , it already exists")
+
+
+        book_author = input("Enter your book author")
+        new_id = generateId()
+        books[new_id] = {
+            "title" : user_booktitle,
+            "author" : book_author,
+            "available" : True
+        }
+
+    elif option == "2" :
+
+        if len(book_author)
+        
+
+        

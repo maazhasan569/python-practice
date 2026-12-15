@@ -1,3 +1,3 @@
-from learn_python import print_msg
+from word_countAlgo import print_msg
 
 print_msg("hello")
