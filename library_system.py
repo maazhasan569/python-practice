@@ -46,12 +46,14 @@ def generateId():
 exit = True
 user_arr = []
 while(exit) :
+    available_books = 0
     option = input("Enter option btw 1-6")
 
     if 0< int(option) <7:
         print("enter a valid option btw 1-6")
         continue
 
+    
     if option == "1" :
         user_booktitle = input("Enter a book name")
         for book in books:
@@ -107,8 +109,21 @@ while(exit) :
 
         
 
+    elif option == "4":
+        isavailable = False
+
+        for key,val in book.items():
+
+            if book[key]["available"] : 
+                count += 1
+                isavailable = True
+                print(f"id : {book[key]},title = {book[key]["title"]},author : {book[key]["title"]}")
 
 
-        
+        if not isavailable :
+            print("no book available")
 
-        
+
+    elif option == "5":
+
+        print(f"")
