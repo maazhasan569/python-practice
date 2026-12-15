@@ -45,20 +45,24 @@ def generateId():
 
 exit = True
 user_arr = []
+borrowed_books = []
 while(exit) :
     available_books = 0
+    
     option = input("Enter option btw 1-6")
 
-    if 0< int(option) <7:
+    if not 0< int(option) <7:
         print("enter a valid option btw 1-6")
         continue
 
     
     if option == "1" :
-        user_booktitle = input("Enter a book name")
-        for book in books:
-            if user_booktitle.lower() == books["title"].lower():
+        user_booktitle = input("Enter a book name : ")
+        for key,val in books.items():
+            
+            if user_booktitle.lower() == val["title"].lower():
                 print("book cant be added , it already exists")
+                continue
 
 
         book_author = input("Enter your book author")
@@ -71,11 +75,12 @@ while(exit) :
 
     elif option == "2" :
         isbook_found = False
-        if len(user_arr) > 3 : 
+        if len(borrowed_books) >= 3 : 
             print("U cant borrow any more books")
             continue
 
-        book_id = input("enter book id")
+        print(borrowed_books)
+        book_id = int(input("enter book id :"))
 
         for key,val in books.items():
             if book_id == key : isbook_found = True
@@ -91,7 +96,8 @@ while(exit) :
             continue
 
 
-        book[book_id]["available"] = True
+        books[book_id]["available"] = False
+        borrowed_books.append(book_id)
 
     elif option == "3" :
 
@@ -105,8 +111,7 @@ while(exit) :
             continue
 
 
-        book[book_id]["available"] = True
-
+        print(f"id:{book[book_id]}\ntitle:{book[book_id]["title"]}\nauthor:{book[book_id]["title"]}")
         
 
     elif option == "4":
@@ -127,4 +132,7 @@ while(exit) :
     elif option == "5":
 
         total_books = len(list(book))
-        print(f"Total books{len(list(book))}\nAvailable books:{available_books}\nBorrowed:{total_books-available_books}" )
+        print(f"Total books{len(list(book))}\nAvailable books:{available_books}\nBorrowed:{total_books-available_books}")
+
+    else :
+        exit : True
