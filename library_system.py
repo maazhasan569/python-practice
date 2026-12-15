@@ -68,8 +68,31 @@ while(exit) :
         }
 
     elif option == "2" :
+        isbook_found = False
+        if len(user_arr) > 3 : 
+            print("U cant borrow any more books")
+            continue
 
-        if len(book_author)
+        book_id = input("enter book id")
+
+        for key,val in books.items():
+            if book_id == key : isbook_found = True
+
+
+
+        if not isbook_found:
+            print("Book not found")
+            continue
+
+        if not books[book_id]["available"] : 
+            print("book not available")
+            continue
+
+
+        book[book_id]["available"] = True
+            
+
+
         
 
         
