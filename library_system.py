@@ -90,7 +90,23 @@ while(exit) :
 
 
         book[book_id]["available"] = True
-            
+
+    elif option == "3" :
+
+        book_id = input("enter a book Id")
+
+        for key,val in books.items():
+             if book_id == key : isbook_found = True
+    
+        if not isbook_found:
+            print("Book not found")
+            continue
+
+
+        book[book_id]["available"] = True
+
+        
+
 
 
         
