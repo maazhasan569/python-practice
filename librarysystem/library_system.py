@@ -1,4 +1,5 @@
 import json
+from utils.generateId import generateId
 books = {
     101: {
         "title": "Python Basics",
@@ -39,9 +40,6 @@ books = {
 # 5. Library Statistics
 # 6. Exit
 
-def generateId():
-    currentIds = len(list(books.items())) + 100
-    return currentIds + 1
 
 exit = True
 user_arr = []
@@ -49,7 +47,7 @@ borrowed_books = []
 while(exit) :
     available_books = 0
     isbook_found = False
-    option = input("Enter option btw 1-6")
+    option = input("Enter option btw 1-6 : ")
 
     if not 0< int(option) <7:
         print("enter a valid option btw 1-6")
@@ -66,7 +64,7 @@ while(exit) :
 
 
         book_author = input("Enter your book author")
-        new_id = generateId()
+        new_id = generateId(books)
         books[new_id] = {
             "title" : user_booktitle,
             "author" : book_author,
@@ -79,7 +77,7 @@ while(exit) :
             print("U cant borrow any more books")
             continue
 
-        print(borrowed_books)
+
         book_id = int(input("enter book id :"))
 
         for key,val in books.items():
@@ -96,8 +94,8 @@ while(exit) :
             continue
 
 
-        books[book_id]["available"] = False
         borrowed_books.append(book_id)
+        books[book_id]["available"] = False
 
     elif option == "3" :
 
@@ -133,7 +131,7 @@ while(exit) :
         for key,val in books.items():
             if books[key]["available"] :
                 available_books += 1
-                
+
         total_books = len(list(books))
         print(f"Total books:{len(list(books))}\nAvailable books:{available_books}\nBorrowed:{total_books - available_books}")
 
