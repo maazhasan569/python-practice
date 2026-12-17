@@ -1,5 +1,6 @@
 import json
 from utils.generateId import generateId
+import os
 books = {
     101: {
         "title": "Python Basics",
@@ -33,6 +34,11 @@ books = {
     }
 }
 
+if not os.path.exists('books.json') : 
+    with open("books.json", "w") as file:
+        json.dump(books, file, indent=4)
+
+
 # 1. Add Book
 # 2. Borrow Book
 # 3. Return Book
@@ -45,6 +51,8 @@ exit = True
 user_arr = []
 borrowed_books = []
 while(exit) :
+    with open("books.json", "r") as file:
+        books = json.load(file)
     available_books = 0
     isbook_found = False
     option = input("Enter option btw 1-6 : ")
@@ -71,6 +79,8 @@ while(exit) :
             "available" : True
         }
 
+        with open("books.json", "w") as file:
+            json.dump(books, file, indent=4)
     elif option == "2" :
         
         if len(borrowed_books) >= 3 : 
@@ -96,11 +106,15 @@ while(exit) :
 
         borrowed_books.append(book_id)
         books[book_id]["available"] = False
+        with open("books.json", "w") as file:
+            json.dump(books, file, indent=4)
+        
 
     elif option == "3" :
 
         book_id = int(input("enter a book Id"))
 
+        
         for key,val in books.items():
              if book_id == key : isbook_found = True
     
@@ -108,7 +122,7 @@ while(exit) :
             print("Book not found")
             continue
 
-
+            
         print(f"id:{book_id}\ntitle:{books[book_id]["title"]}\nauthor:{books[book_id]["title"]}")
         
 
