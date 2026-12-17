@@ -88,7 +88,7 @@ while(exit) :
             continue
 
 
-        book_id = int(input("enter book id :"))
+        book_id = input("enter book id :")
 
         for key,val in books.items():
             if book_id == key : isbook_found = True
@@ -112,7 +112,7 @@ while(exit) :
 
     elif option == "3" :
 
-        book_id = int(input("enter a book Id"))
+        book_id = input("enter a book Id")
 
         
         for key,val in books.items():
@@ -123,7 +123,7 @@ while(exit) :
             continue
 
             
-        print(f"id:{book_id}\ntitle:{books[book_id]["title"]}\nauthor:{books[book_id]["title"]}")
+        print(f"id:{book_id}\ntitle:{books[book_id]["title"]}\nauthor:{books[book_id]["author"]}")
         
 
     elif option == "4":
@@ -149,5 +149,6 @@ while(exit) :
         total_books = len(list(books))
         print(f"Total books:{len(list(books))}\nAvailable books:{available_books}\nBorrowed:{total_books - available_books}")
 
-    else :
-        exit : True
+    elif option == "6" :
+        exit = False
+        
