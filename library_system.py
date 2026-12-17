@@ -40,7 +40,7 @@ books = {
 # 6. Exit
 
 def generateId():
-    currentIds = len(list(book.items())) + 100
+    currentIds = len(list(books.items())) + 100
     return currentIds + 1
 
 exit = True
@@ -48,7 +48,7 @@ user_arr = []
 borrowed_books = []
 while(exit) :
     available_books = 0
-    
+    isbook_found = False
     option = input("Enter option btw 1-6")
 
     if not 0< int(option) <7:
@@ -74,7 +74,7 @@ while(exit) :
         }
 
     elif option == "2" :
-        isbook_found = False
+        
         if len(borrowed_books) >= 3 : 
             print("U cant borrow any more books")
             continue
@@ -101,7 +101,7 @@ while(exit) :
 
     elif option == "3" :
 
-        book_id = input("enter a book Id")
+        book_id = int(input("enter a book Id"))
 
         for key,val in books.items():
              if book_id == key : isbook_found = True
@@ -111,18 +111,17 @@ while(exit) :
             continue
 
 
-        print(f"id:{book[book_id]}\ntitle:{book[book_id]["title"]}\nauthor:{book[book_id]["title"]}")
+        print(f"id:{book_id}\ntitle:{books[book_id]["title"]}\nauthor:{books[book_id]["title"]}")
         
 
     elif option == "4":
         isavailable = False
+        
+        for key,val in books.items():
 
-        for key,val in book.items():
-
-            if book[key]["available"] : 
-                count += 1
+            if books[key]["available"] : 
                 isavailable = True
-                print(f"id : {book[key]}\ntitle = {book[key]["title"]}\nauthor : {book[key]["title"]}")
+                print(f"id : {key}\ntitle = {books[key]["title"]}\nauthor : {books[key]["author"]}")
 
 
         if not isavailable :
@@ -131,8 +130,12 @@ while(exit) :
 
     elif option == "5":
 
-        total_books = len(list(book))
-        print(f"Total books{len(list(book))}\nAvailable books:{available_books}\nBorrowed:{total_books-available_books}")
+        for key,val in books.items():
+            if books[key]["available"] :
+                available_books += 1
+                
+        total_books = len(list(books))
+        print(f"Total books:{len(list(books))}\nAvailable books:{available_books}\nBorrowed:{total_books - available_books}")
 
     else :
         exit : True
